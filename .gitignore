@@ -1,0 +1,5 @@
+.DS_Store
+*.swp
+.sfdx/
+.sf/
+node_modules/

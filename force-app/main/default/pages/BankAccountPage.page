@@ -1,0 +1,56 @@
+<apex:page controller="BankAccountController">
+
+    <h2>Bank Account Manager</h2>
+
+    <!-- Show message after each action -->
+    <apex:outputText value="{!message}" style="color:green; font-weight:bold;"/>
+
+    <!-- INPUT FORM -->
+    <apex:form>
+        <table>
+            <tr>
+                <td>Account No</td>
+                <td><apex:inputText value="{!accountNo}"/></td>
+            </tr>
+            <tr>
+                <td>Holder Name</td>
+                <td><apex:inputText value="{!holderName}"/></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><apex:inputText value="{!email}"/></td>
+            </tr>
+            <tr>
+                <td>Date of Opening</td>
+                <td><apex:inputText value="{!dateOfOpening}"/></td>
+            </tr>
+            <tr>
+                <td>Branch</td>
+                <td><apex:inputText value="{!branch}"/></td>
+            </tr>
+        </table>
+
+        <br/>
+
+        <!-- CRUD BUTTONS -->
+        <apex:commandButton value="Create" action="{!createAccount}"/>
+        &nbsp;
+        <apex:commandButton value="Update" action="{!updateAccount}"/>
+        &nbsp;
+        <apex:commandButton value="Delete (by Acc No)" action="{!deleteAccount}"/>
+
+    </apex:form>
+
+    <hr/>
+
+    <!-- READ TABLE -->
+    <h3>All Accounts</h3>
+    <apex:dataTable value="{!accounts}" var="a" border="1" cellpadding="5">
+        <apex:column headerValue="Account No"   value="{!a.Account_No__c}"/>
+        <apex:column headerValue="Holder Name"  value="{!a.Name}"/>
+        <apex:column headerValue="Email"        value="{!a.Email__c}"/>
+        <apex:column headerValue="Date Opened"  value="{!a.Date_of_Opening__c}"/>
+        <apex:column headerValue="Branch"       value="{!a.Branch__c}"/>
+    </apex:dataTable>
+
+</apex:page>
